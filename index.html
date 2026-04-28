@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infografía Interactiva — Control Sanitario Truchas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* =============================================
+       VARIABLES DE DISEÑO
+       ============================================= */
+    :root {
+      --c-primary: #023E8A;
+      --c-primary-l: #0353A4;
+      --c-secondary: #48CAE4;
+      --c-secondary-l: #90E0EF;
+      --c-accent: #70E000;
+      --c-accent-d: #5CB800;
+      --c-danger: #E63946;
+      --c-danger-l: #FF6B6B;
+      --c-bg: #EFF4F9;
+      --c-surface: #FFFFFF;
+      --c-text: #1A1A2E;
+      --c-muted: #5A6577;
+      --c-light: #8A94A6;
+      --c-border: #D4DEEC;
+      --radius: 18px;
+      --radius-sm: 10px;
+      --font-d: 'DM Serif Display', Georgia, serif;
+      --font-b: 'DM Sans', system-ui, sans-serif;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* =============================================
+       RESET Y BASE
+       ============================================= */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-b);
+      background: var(--c-bg);
+      color: var(--c-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* =============================================
+       ORBES DE FONDO ANIMADOS
+       ============================================= */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(100px);
+      opacity: 0.35;
+    }
+    .bg-orb--1 {
+      width: 500px; height: 500px;
+      top: -10%; right: -8%;
+      background: radial-gradient(circle, rgba(72,202,228,0.3), transparent 70%);
+      animation: orbFloat1 18s ease-in-out infinite;
+    }
+    .bg-orb--2 {
+      width: 400px; height: 400px;
+      bottom: -5%; left: -5%;
+      background: radial-gradient(circle, rgba(112,224,0,0.2), transparent 70%);
+      animation: orbFloat2 22s ease-in-out infinite;
+    }
+    .bg-orb--3 {
+      width: 350px; height: 350px;
+      top: 40%; left: 30%;
+      background: radial-gradient(circle, rgba(2,62,138,0.12), transparent 70%);
+      animation: orbFloat3 25s ease-in-out infinite;
+    }
+    @keyframes orbFloat1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-40px, 30px) scale(1.1); }
+    }
+    @keyframes orbFloat2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -25px) scale(1.05); }
+    }
+    @keyframes orbFloat3 {
+      0%, 100% { transform: translate(0, 0) scale(0.9); }
+      50% { transform: translate(-20px, 20px) scale(1); }
+    }
+
+    /* =============================================
+       HEADER
+       ============================================= */
+    header {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(160deg, #012A5E 0%, var(--c-primary) 40%, #01497C 100%);
+      color: #fff;
+      padding: 2.8rem 1.5rem 5.5rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 25% 60%, rgba(72,202,228,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 75% 30%, rgba(112,224,0,0.06) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    .header-waves {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      z-index: 3;
+    }
+    .header-waves svg { display: block; width: 100%; }
+    .header-inner {
+      position: relative;
+      z-index: 4;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(72,202,228,0.12);
+      border: 1px solid rgba(72,202,228,0.25);
+      border-radius: 50px;
+      padding: 5px 15px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--c-secondary);
+      margin-bottom: 1.2rem;
+    }
+    .header-badge svg { width: 13px; height: 13px; }
+    header h1 {
+      font-family: var(--font-d);
+      font-size: clamp(1.6rem, 4.5vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+    header h1 em {
+      font-style: normal;
+      color: var(--c-secondary);
+    }
+    header .subtitle {
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      max-width: 560px;
+      margin: 0 auto 2rem;
+      line-height: 1.7;
+    }
+    .header-kpis {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .kpi { text-align: center; }
+    .kpi-val {
+      font-family: var(--font-d);
+      font-size: 1.7rem;
+      color: var(--c-accent);
+      line-height: 1;
+    }
+    .kpi-lbl {
+      font-size: 0.65rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.4);
+      margin-top: 3px;
+    }
+
+    /* =============================================
+       MAIN
+       ============================================= */
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1380px;
+      margin: -2rem auto 3rem;
+      padding: 0 1rem;
+    }
+    .intro {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .intro h2 {
+      font-family: var(--font-d);
+      font-size: clamp(1.1rem, 2.8vw, 1.5rem);
+      color: var(--c-primary);
+      margin-bottom: 0.3rem;
+    }
+    .intro p {
+      font-size: 0.85rem;
+      color: var(--c-muted);
+      max-width: 500px;
+      margin: 0 auto 0.8rem;
+    }
+    .hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--c-primary-l);
+      background: rgba(2,62,138,0.05);
+      padding: 5px 12px;
+      border-radius: 50px;
+    }
+    .hint svg { width: 13px; height: 13px; }
+
+    /* =============================================
+       GRID DE TARJETAS — Mobile First
+       ============================================= */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+    @media (min-width: 620px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 980px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 1.4rem; } }
+    @media (min-width: 1380px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; } }
+
+    /* =============================================
+       TARJETA — ESTRUCTURA CON EFECTOS CSS
+       1) Borde animado con gradiente (card-glow)
+       2) Brillo holográfico (card-shine)
+       3) Rotación 3D en hover
+       4) Escala + sombra
+       5) Revelado de contenido oculto
+       ============================================= */
+    .grid { perspective: 1200px; }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      padding: 2px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      align-self: stretch;
+      /* 3D base */
+      transform-style: preserve-3d;
+      transition:
+        transform 0.5s var(--ease),
+        box-shadow 0.5s ease;
+      /* Entrada animada */
+      opacity: 0;
+      transform: translateY(24px);
+      animation: cardIn 0.55s var(--ease) forwards;
+    }
+    .card:nth-child(1) { animation-delay: .06s; }
+    .card:nth-child(2) { animation-delay: .12s; }
+    .card:nth-child(3) { animation-delay: .18s; }
+    .card:nth-child(4) { animation-delay: .24s; }
+    .card:nth-child(5) { animation-delay: .30s; }
+    .card:nth-child(6) { animation-delay: .36s; }
+    .card:nth-child(7) { animation-delay: .42s; }
+    .card:nth-child(8) { animation-delay: .48s; }
+
+    @keyframes cardIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- BORDE ANIMADO CON GRADIENTE ---- */
+    .card-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      z-index: 0;
+      background: linear-gradient(
+        90deg,
+        var(--c-primary),
+        var(--c-secondary),
+        var(--c-accent),
+        var(--c-secondary),
+        var(--c-primary)
+      );
+      background-size: 300% 100%;
+      animation: glowSlide 4s linear infinite;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    @keyframes glowSlide {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    /* ---- BRILLO HOLOGRAFICO ---- */
+    .card-shine {
+      position: absolute;
+      inset: 2px;
+      border-radius: calc(var(--radius) - 2px);
+      overflow: hidden;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .card-shine::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: linear-gradient(
+        135deg,
+        transparent 32%,
+        rgba(72,202,228,0.13) 36%,
+        rgba(112,224,0,0.09) 40%,
+        rgba(2,62,138,0.11) 44%,
+        transparent 50%
+      );
+      transform: translateX(-110%) translateY(-110%);
+      transition: transform 0.7s var(--ease);
+    }
+
+    /* ---- CUERPO DE LA TARJETA ---- */
+    .card-body {
+      position: relative;
+      z-index: 1;
+      background: var(--c-surface);
+      border-radius: calc(var(--radius) - 2px);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    /* Indicador de "tocar" */
+    .card-body::after {
+      content: '';
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(2,62,138,0.04);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23023E8A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      opacity: 0.35;
+      transition: var(--ease);
+    }
+
+    /* ---- ESTADO ACTIVO / HOVER ---- */
+    .card.on {
+      transform: rotateX(2deg) rotateY(-2deg) translateY(-8px) scale(1.025);
+      box-shadow:
+        0 12px 40px rgba(2,62,138,0.15),
+        0 2px 8px rgba(2,62,138,0.08),
+        inset 0 -4px 20px rgba(2,62,138,0.05);
+    }
+    .card.on .card-glow { opacity: 1; }
+    .card.on .card-shine { opacity: 1; }
+    .card.on .card-shine::before {
+      transform: translateX(50%) translateY(50%);
+    }
+    .card.on .card-body::after { opacity: 0; transform: scale(0); }
+
+    /* ---- CONTENIDO OCULTO ---- */
+    .hidden {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition:
+        max-height 0.55s var(--ease),
+        opacity 0.4s ease 0.05s;
+    }
+    .card.on .hidden {
+      max-height: 600px;
+      opacity: 1;
+    }
+
+    /* =============================================
+       PARTES INTERNAS DE LA TARJETA
+       ============================================= */
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      margin-bottom: 0.6rem;
+    }
+    .card-ico {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s var(--ease);
+    }
+    .card-ico svg { width: 28px; height: 28px; }
+    .card.on .card-ico { transform: scale(1.1) rotate(-3deg); }
+    .ico-blue { background: rgba(2,62,138,0.07); }
+    .ico-cyan { background: rgba(72,202,228,0.1); }
+    .ico-green { background: rgba(112,224,0,0.09); }
+    .ico-red { background: rgba(230,57,70,0.07); }
+
+    .card-tg { flex: 1; min-width: 0; }
+    .card-cat {
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--c-light);
+      margin-bottom: 1px;
+    }
+    .card-ttl {
+      font-family: var(--font-d);
+      font-size: 1rem;
+      line-height: 1.25;
+      color: var(--c-primary);
+    }
+    .card-sum {
+      font-size: 0.78rem;
+      color: var(--c-muted);
+      line-height: 1.55;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--c-border), transparent);
+      margin: 0.8rem 0;
+    }
+
+    /* ---- STAT BOXES ---- */
+    .stats {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .stb {
+      flex: 1;
+      min-width: 65px;
+      background: var(--c-bg);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.4rem;
+      text-align: center;
+      border: 1px solid var(--c-border);
+    }
+    .stb-v {
+      font-family: var(--font-d);
+      font-size: 1.3rem;
+      line-height: 1;
+      color: var(--c-primary);
+    }
+    .stb-v.cy { color: #0096C7; }
+    .stb-v.ac { color: var(--c-accent-d); }
+    .stb-v.dg { color: var(--c-danger); }
+    .stb-l {
+      font-size: 0.6rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--c-light);
+      margin-top: 3px;
+    }
+
+    /* ---- BADGES ---- */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 50px;
+      margin-bottom: 0.7rem;
+    }
+    .badge svg { width: 11px; height: 11px; }
+    .badge-alert {
+      background: rgba(230,57,70,0.07);
+      border: 1px solid rgba(230,57,70,0.18);
+      color: var(--c-danger);
+    }
+    .badge-info {
+      background: rgba(72,202,228,0.08);
+      border: 1px solid rgba(72,202,228,0.2);
+      color: #0077B6;
+    }
+    .badge-ok {
+      background: rgba(112,224,0,0.07);
+      border: 1px solid rgba(112,224,0,0.18);
+      color: #4A9E00;
+    }
+
+    /* ---- DETAIL LIST ---- */
+    .dlist { list-style: none; padding: 0; }
+    .dlist li {
+      font-size: 0.73rem;
+      color: var(--c-muted);
+      padding: 0.3rem 0 0.3rem 1.1rem;
+      position: relative;
+      line-height: 1.5;
+    }
+    .dlist li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.6rem;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--c-accent);
+    }
+    .dlist li.al::before { background: var(--c-danger); }
+    .dlist li.in::before { background: var(--c-secondary); }
+
+    /* ---- CHECKLIST ---- */
+    .chk { list-style: none; padding: 0; }
+    .chk li {
+      font-size: 0.72rem;
+      color: var(--c-muted);
+      padding: 0.35rem 0 0.35rem 1.5rem;
+      position: relative;
+      line-height: 1.5;
+    }
+    .chk li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.45rem;
+      width: 14px; height: 14px;
+      border-radius: 4px;
+      background: rgba(112,224,0,0.12);
+      border: 1.5px solid var(--c-accent);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2370E000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 9px;
+    }
+
+    /* ---- REQUISITOS NUMERADOS ---- */
+    .reqlist { counter-reset: rq; list-style: none; padding: 0; }
+    .reqlist li {
+      font-size: 0.72rem;
+      color: var(--c-muted);
+      padding: 0.4rem 0 0.4rem 1.8rem;
+      position: relative;
+      line-height: 1.5;
+      counter-increment: rq;
+    }
+    .reqlist li::before {
+      content: counter(rq);
+      position: absolute;
+      left: 0; top: 0.35rem;
+      width: 18px; height: 18px;
+      border-radius: 5px;
+      background: var(--c-primary);
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ---- TIER ITEMS (análisis de agua) ---- */
+    .tiers { display: flex; flex-direction: column; gap: 0.45rem; }
+    .tier {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.72rem;
+      font-weight: 500;
+      transition: transform 0.2s ease;
+    }
+    .tier:hover { transform: translateX(3px); }
+    .tier svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .tier-a { background: rgba(112,224,0,0.07); border-left: 3px solid var(--c-accent); color: #3D7000; }
+    .tier-b { background: rgba(72,202,228,0.08); border-left: 3px solid var(--c-secondary); color: #006D8A; }
+    .tier-c { background: rgba(2,62,138,0.05); border-left: 3px solid var(--c-primary); color: var(--c-primary); }
+    .tier-tag {
+      font-size: 0.55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.55;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    /* ---- TEMPERATURA RANGE ---- */
+    .temp-range { padding: 0.6rem 0; }
+    .temp-bar {
+      position: relative;
+      height: 8px;
+      background: linear-gradient(90deg, #0077B6, #00B4D8, #48CAE4, #90E0EF, #ADE8F4, #FFE0E0, #FF8E8E, #FF6B6B);
+      border-radius: 4px;
+      margin: 0.5rem 0;
+    }
+    .temp-mk {
+      position: absolute;
+      top: -5px;
+      width: 2px; height: 18px;
+      background: var(--c-text);
+      border-radius: 1px;
+      transform: translateX(-50%);
+    }
+    .temp-mk::after {
+      content: attr(data-lbl);
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.55rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .temp-mk.s::after { color: #0077B6; }
+    .temp-mk.d::after { color: var(--c-danger); }
+    .temp-ends {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.55rem;
+      color: var(--c-light);
+    }
+
+    /* =============================================
+       CHART CONTAINER COMÚN
+       ============================================= */
+    .chart-wrap {
+      width: 100%;
+      margin: 0.5rem 0;
+      overflow: visible;
+    }
+    .chart-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      font-family: var(--font-b);
+    }
+    .chart-label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--c-light);
+      margin-bottom: 4px;
+    }
+
+    /* ---- GRÁFICO DE BARRAS ---- */
+    .bar-rect {
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.65s var(--ease);
+    }
+    .card.on .bar-rect { transform: scaleY(1); }
+    .bar-rect:nth-child(2) { transition-delay: 0.08s; }
+    .bar-rect:nth-child(3) { transition-delay: 0.16s; }
+    .bar-val {
+      opacity: 0;
+      transition: opacity 0.3s ease 0.5s;
+    }
+    .card.on .bar-val { opacity: 1; }
+
+    /* ---- GRÁFICO CIRCULAR (DONUT) ---- */
+    .donut-seg {
+      transition: stroke-dashoffset 0.8s var(--ease);
+    }
+    .donut-label {
+      opacity: 0;
+      transition: opacity 0.3s ease 0.6s;
+    }
+    .card.on .donut-label { opacity: 1; }
+
+    /* ---- HISTOGRAMA ---- */
+    .hist-rect {
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.5s var(--ease);
+    }
+    .card.on .hist-rect { transform: scaleY(1); }
+
+    /* ---- BOXPLOT ---- */
+    .bp-el {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .card.on .bp-el { opacity: 1; }
+    .card.on .bp-el:nth-child(2) { transition-delay: 0.06s; }
+    .card.on .bp-el:nth-child(3) { transition-delay: 0.12s; }
+
+    /* ---- GRÁFICO DE LÍNEAS ---- */
+    .line-path {
+      stroke-dasharray: 500;
+      stroke-dashoffset: 500;
+      transition: stroke-dashoffset 1s var(--ease) 0.1s;
+    }
+    .card.on .line-path { stroke-dashoffset: 0; }
+    .line-dot {
+      transform: scale(0);
+      transform-origin: center;
+      transition: transform 0.3s var(--ease);
+    }
+    .card.on .line-dot { transform: scale(1); }
+    .card.on .line-dot:nth-child(2) { transition-delay: 0.3s; }
+    .card.on .line-dot:nth-child(3) { transition-delay: 0.5s; }
+    .card.on .line-dot:nth-child(4) { transition-delay: 0.7s; }
+    .card.on .line-dot:nth-child(5) { transition-delay: 0.9s; }
+
+    /* ---- DIAGRAMA DE DISPERSIÓN ---- */
+    .dot-sc {
+      transform: scale(0);
+      transform-origin: center;
+      transition: transform 0.3s var(--ease);
+    }
+    .card.on .dot-sc { transform: scale(1); }
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    footer {
+      position: relative;
+      z-index: 2;
+      background: var(--c-primary);
+      color: rgba(255,255,255,0.5);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    .ft-src {
+      font-size: 0.72rem;
+      line-height: 1.7;
+      max-width: 680px;
+      margin: 0 auto 0.8rem;
+    }
+    .ft-src em { color: rgba(255,255,255,0.7); font-style: italic; }
+    .ft-des {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--c-secondary);
+    }
+    .ft-des span {
+      font-weight: 300;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* =============================================
+       RESPONSIVE AJUSTES FINALES
+       ============================================= */
+    @media (max-width: 619px) {
+      header { padding: 2rem 1rem 4.5rem; }
+      .card-body { padding: 1.15rem; }
+      .stb-v { font-size: 1.1rem; }
+    }
+    @media (min-width: 980px) {
+      main { padding: 0 1.5rem; }
+    }
+
+    /* =============================================
+       REDUCED MOTION
+       ============================================= */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .card { opacity: 1; transform: none; }
+      .bar-rect, .hist-rect { transform: scaleY(1); }
+      .line-path { stroke-dashoffset: 0; }
+      .line-dot, .dot-sc { transform: scale(1); }
+      .donut-seg { stroke-dashoffset: 0; }
+      .bp-el { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Orbes de fondo animados -->
+  <div class="bg-orb bg-orb--1"></div>
+  <div class="bg-orb bg-orb--2"></div>
+  <div class="bg-orb bg-orb--3"></div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div class="header-inner">
+      <div class="header-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        Infografía Interactiva de Datos
+      </div>
+      <h1>Control Sanitario en el <em>Cultivo de Truchas</em></h1>
+      <p class="subtitle">
+        Seis tipos de gráficos, ocho paneles de datos. Toca o pasa el cursor sobre cada tarjeta para revelar estadísticas, gráficos SVG y datos clave del protocolo sanitario.
+      </p>
+      <div class="header-kpis">
+        <div class="kpi"><div class="kpi-val">6</div><div class="kpi-lbl">Tipos de gráfico</div></div>
+        <div class="kpi"><div class="kpi-val">90%</div><div class="kpi-lbl">Mortalidad máxima</div></div>
+        <div class="kpi"><div class="kpi-val">8</div><div class="kpi-lbl">Paneles de datos</div></div>
+        <div class="kpi"><div class="kpi-val">3</div><div class="kpi-lbl">Niveles de análisis</div></div>
+      </div>
+    </div>
+    <div class="header-waves">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none" fill="none">
+        <path d="M0 35 C360 70, 720 0, 1080 35 S1440 0, 1440 35 L1440 70 L0 70Z" fill="#EFF4F9"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN ==================== -->
+  <main>
+    <div class="intro">
+      <h2>Paneles con Gráficos Interactivos</h2>
+      <p>Cada tarjeta contiene un tipo distinto de visualización estadística que se anima al interactuar.</p>
+      <div class="hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
+        Pasa el cursor o toca para explorar
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <!-- ==============================
+           TARJETA 1 — DESINFECCIÓN DE OVAS
+           (Stat boxes + checklist, sin gráfico tipo)
+           ============================== -->
+      <article class="card" tabindex="0" role="button" aria-expanded="false">
+        <div class="card-glow"></div>
+        <div class="card-shine"></div>
+        <div class="card-body">
+          <div class="card-head">
+            <div class="card-ico ico-cyan">
+              <svg viewBox="0 0 64 64" fill="none">
+                <ellipse cx="28" cy="36" rx="16" ry="22" stroke="#023E8A" stroke-width="2.5" fill="rgba(72,202,228,0.1)"/>
+                <path d="M44 18c0-4 4-8 4-8s4 4 4 8a4 4 0 0 1-8 0z" fill="#48CAE4" stroke="#023E8A" stroke-width="1.5"/>
+                <circle cx="24" cy="34" r="1.5" fill="#023E8A" opacity="0.3"/>
+              </svg>
+            </div>
+            <div class="card-tg">
+              <div class="card-cat">Protocolo</div>
+              <h3 class="card-ttl">Desinfección de Ovas</h3>
+            </div>
+          </div>
+          <p class="card-sum">Tratamiento yodado previo a la incubación para eliminar patógenos de las ovas.</p>
+          <div class="hidden">
+            <div class="divider"></div>
+            <div class="stats">
+              <div class="stb"><div class="stb-v cy">100</div><div class="stb-l">ppm yodo</div></div>
+              <div class="stb"><div class="stb-v cy">10%</div><div class="stb-l">Conc.</div></div>
+              <div class="stb"><div class="stb-v cy">10</div><div class="stb-l">Minutos</div></div>
+            </div>
+            <div class="badge-ok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Combate bacterias, hongos y parásitos
+            </div>
+            <ul class="chk">
+              <li>Iodóforo como desinfectante principal</li>
+              <li>Etapa crítica previa a reincubación</li>
+              <li>Previene transmisión vertical</li>
+              <li>Certificación de reproductores requerida</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==============================
+           TARJETA 2 — ENFERMEDADES VIRALES
+           GRÁFICO DE BARRAS
+           ============================== -->
+      <article class="card" tabindex="0" role="button" aria-expanded="false">
+        <div class="card-glow"></div>
+        <div class="card-shine"></div>
+        <div class="card-body">
+          <div class="card-head">
+            <div class="card-ico ico-red">
+              <svg viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="14" fill="rgba(230,57,70,0.1)" stroke="#E63946" stroke-width="2"/>
+                <circle cx="32" cy="32" r="5" fill="#E63946" opacity="0.35"/>
+                <line x1="32" y1="14" x2="32" y2="6" stroke="#E63946" stroke-width="2" stroke-linecap="round"/>
+                <line x1="32" y1="58" x2="32" y2="50" stroke="#E63946" stroke-width="2" stroke-linecap="round"/>
+                <line x1="14" y1="32" x2="6" y2="32" stroke="#E63946" stroke-width="2" stroke-linecap="round"/>
+                <line x1="58" y1="32" x2="50" y2="32" stroke="#E63946" stroke-width="2" stroke-linecap="round"/>
+                <line x1="19.3" y1="19.3" x2="13.5" y2="13.5" stroke="#E63946" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="50.5" y1="50.5" x2="44.7" y2="44.7" stroke="#E63946" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="44.7" y1="19.3" x2="50.5" y2="13.5" stroke="#E63946" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="13.5" y1="50.5" x2="19.3" y2="44.7" stroke="#E63946" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="32" cy="6" r="2.5" fill="#E63946" opacity="0.5"/>
+                <circle cx="32" cy="58" r="2.5" fill="#E63946" opacity="0.5"/>
+                <circle cx="6" cy="32" r="2.5" fill="#E63946" opacity="0.5"/>
+                <circle cx="58" cy="32" r="2.5" fill="#E63946" opacity="0.5"/>
+              </svg>
+            </div>
+            <div class="card-tg">
+              <div class="card-cat">Enfermedades</div>
+              <h3 class="card-ttl">Enfermedades Virales</h3>
+            </div>
+          </div>
+          <p class="card-sum">Tres virus con alta mortalidad en truchas juveniles y adultas.</p>
+          <div class="hidden">
+            <div class="divider"></div>
+            <div class="badge-alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Mortandad hasta 90%
+            </div>
+            <div class="chart-label">Gráfico de Barras — Mortalidad por Virus</div>
+            <div class="chart-wrap">
+              <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+                <!-- Grid -->
+                <line x1="35" y1="15" x2="35" y2="110" stroke="#D4DEEC" stroke-width="0.7"/>
+                <line x1="35" y1="110" x2="205" y2="110" stroke="#D4DEEC" stroke-width="0.7"/>
+                <line x1="35" y1="83" x2="205" y2="83" stroke="#D4DEEC" stroke-width="0.5" stroke-dasharray="3"/>
+                <line x1="35" y1="56" x2="205" y2="56" stroke="#D4DEEC" stroke-width="0.5" stroke-dasharray="3"/>
+                <line x1="35" y1="29" x2="205" y2="29" stroke="#D4DEEC" stroke-width="0.5" stroke-dasharray="3"/>
+                <!-- Eje Y labels -->
+                <text x="28" y="113" font-size="8" fill="#8A94A6" text-anchor="end">0%</text>
+                <text x="28" y="86" font-size="8" fill="#8A94A6" text-anchor="end">25%</text>
+                <text x="28" y="59" font-size="8" fill="#8A94A6" text-anchor="end">50%</text>
+                <text x="28" y="32" font-size="8" fill="#8A94A6" text-anchor="end">75%</text>
+                <text x="28" y="12" font-size="8" fill="#8A94A6" text-anchor="end">100%</text>
+                <!-- Barras: NPI=90%, NHI=75%, SHV=80% -->
+                <!-- NPI: h = 90/100 * 95 = 85.5, y = 110-85.5 = 24.5 -->
+                <rect class="bar-rect" x="50" y="24.5" width="38" height="85.5" rx="4" fill="#E63946" opacity="0.85"/>
+                <text class="bar-val" x="69" y="19" font-size="9" font-weight="700" fill="#E63946" text-anchor="middle">90%</text>
+                <!-- NHI: h = 71.25, y = 38.75 -->
+                <rect class="bar-rect" x="100" y="38.75" width="38" height="71.25" rx="4" fill="#FF6B6B" opacity="0.85"/>
+                <text class="bar-val" x="119" y="33" font-size="9" font-weight="700" fill="#FF6B6B" text-anchor="middle">75%</text>
+                <!-- SHV: h = 76, y = 34 -->
+                <rect class="bar-rect" x="150" y="34" width="38" height="76" rx="4" fill="#FF8E8E" opacity="0.85"/>
+                <text class="bar-val" x="169" y="29" font-size="9" font-weight="700" fill="#FF8E8E" text-anchor="middle">80%</text>
+                <!-- Eje X labels -->
+                <text x="69" y="124" font-size="9" font-weight="600" fill="#5A6577" text-anchor="middle">NPI</text>
+                <text x="119" y="124" font-size="9" font-weight="600" fill="#5A6577" text-anchor="middle">NHI</text>
+                <text x="169" y="124" font-size="9" font-weight="600" fill="#5A6577" text-anchor="middle">SHV</text>
+                <!-- Subtítulo -->
+                <text x="120" y="138" font-size="7" fill="#8A94A6" text-anchor="middle" font-style="italic">NPI ataca juveniles · NHI y SHV afectan mayores</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==============================
+           TARJETA 3 — ENFERMEDADES DE HONGOS
+           GRÁFICO CIRCULAR (DONUT)
+           ============================== -->
+      <article class="card" tabindex="0" role="button" aria-expanded="false">
+        <div class="card-glow"></div>
+        <div class="card-shine"></div>
+        <div class="card-body">
+          <div class="card-head">
+            <div class="card-ico ico-green">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M22 40c0-10 10-18 10-28s10 8 10 18c0 6-4 10-10 10s-10-4-10-10z" fill="rgba(112,224,0,0.12)" stroke="#4A9E00" stroke-width="2"/>
+                <line x1="32" y1="50" x2="32" y2="58" stroke="#4A9E00" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="32" y1="54" x2="26" y2="58" stroke="#4A9E00" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="32" y1="52" x2="38" y2="56" stroke="#4A9E00" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="28" cy="30" r="2" fill="#70E000" opacity="0.5"/>
+                <circle cx="36" cy="28" r="1.5" fill="#70E000" opacity="0.4"/>
+              </svg>
+            </div>
+            <div class="card-tg">
+              <div class="card-cat">Enfermedades</div>
+              <h3 class="card-ttl">Enfermedades de Hongos</h3>
+            </div>
+          </div>
+          <p class="card-sum">Saprolegniosis (cutánea) e ictiofonus (sistémica) por agentes saprófitos.</p>
+          <div class="hidden">
+            <div class="divider"></div>
+            <div class="stats">
+              <div class="stb"><div class="stb-v ac">0.5%</div><div class="stb-l">Sal industrial</div></div>
+              <div class="stb"><div class="stb-v ac">3x</div><div class="stb-l">Por semana</div></div>
+            </div>
+            <div class="chart-label">Gráfico Circular — Proporción de Casos</div>
+            <div class="chart-wrap">
+              <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+                <!-- Donut: circunferencia = 2π×40 = 251.33 -->
+                <!-- Saprolegniosis 65% = 163.36 -->
+                <!-- Ictiofonus 35% = 87.97 -->
+                <circle cx="100" cy="65" r="40" fill="none" stroke="#E8F5E9" stroke-width="20"/>
+                <!-- Segmento 1: Saprolegniosis -->
+                <circle class="donut-seg" cx="100" cy="65" r="40" fill="none"
+                  stroke="#4A9E00" stroke-width="20"
+                  stroke-dasharray="163.36 87.97"
+                  stroke-dashoffset="163.36"
+                  transform="rotate(-90 100 65)"
+                  stroke-linecap="round"/>
+                <!-- Segmento 2: Ictiofonus -->
+                <circle class="donut-seg" cx="100" cy="65" r="40" fill="none"
+                  stroke="#70E000" stroke-width="20"
+                  stroke-dasharray="87.97 163.36"
+                  stroke-dashoffset="87.97"
+                  transform="rotate(144 100 65)"
+                  stroke-linecap="round"/>
+                <!-- Centro -->
+                <text x="100" y="62" font-size="14" font-weight="700" fill="#023E8A" text-anchor="middle" font-family="'DM Serif Display',serif">2</text>
+                <text x="100" y="74" font-size="7" fill="#8A94A6" text-anchor="middle">tipos</text>
+                <!-- Labels -->
+                <g class="donut-label">
+                  <line x1="60" y1="40" x2="30" y2="24" stroke="#4A9E00" stroke-width="0.8"/>
+                  <text x="28" y="20" font-size="8" font-weight="600" fill="#4A9E00" text-anchor="end">Saprolegniosis</text>
+                  <text x="28" y="30" font-size="8" fill="#5A6577" text-anchor="end">65% — cutánea</text>
+                </g>
+                <g class="donut-label">
+                  <line x1="140" y1="85" x2="168" y2="100" stroke="#70E000" stroke-width="0.8"/>
+                  <text x="170" y="96" font-size="8" font-weight="600" fill="#70E000">Ictiofonus</text>
+                  <text x="170" y="106" font-size="8" fill="#5A6577">35% — sistémica</text>
+                </g>
+                <text x="100" y="132" font-size="7" fill="#8A94A6" text-anchor="middle" font-style="italic">Agentes saprófitos: viven libres en la naturaleza</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==============================
+           TARJETA 4 — CHILODONELIASIS
+           GRÁFICO DE LÍNEAS
+           ============================== -->
+      <article class="card" tabindex="0" role="button" aria-expanded="false">
+        <div class="card-glow"></div>
+        <div class="card-shine"></div>
+        <div class="card-body">
+          <div class="card-head">
+            <div class="card-ico ico-blue">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M18 32c0-2 2-8 6-10s8 0 10-2 6 2 8 4 2 6 0 10-4 8-8 8-6 2-10 0-6-4-6-10z" fill="rgba(2,62,138,0.08)" stroke="#023E8A" stroke-width="2"/>
+                <circle cx="24" cy="30" r="3" fill="rgba(2,62,138,0.12)" stroke="#023E8A" stroke-width="1.2"/>
+                <path d="M14 26c-4-2-8 0-8 0" stroke="#48CAE4" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M12 34c-5 1-7 4-7 4" stroke="#48CAE4" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M16 40c-3 3-2 6-2 6" stroke="#48CAE4" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="card-tg">
+              <div class="card-cat">Parasitosis</div>
+              <h3 class="card-ttl">Chilodoneliasis</h3>
+            </div>
+          </div>
+          <p class="card-sum"><em>Chilodonella cyprini</em> afecta truchas jóvenes en aguas frías.</p>
+          <div class="hidden">
+            <div class="divider"></div>
+            <div class="badge-alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Proliferación rápida: 5–10 °C
+            </div>
+            <div class="chart-label">Gráfico de Líneas — Tasa de Reproducción vs Temperatura</div>
+            <div class="chart-wrap">
+              <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+                <!-- Grid -->
+                <line x1="30" y1="110" x2="205" y2="110" stroke="#D4DEEC" stroke-width="0.7"/>
+                <line x1="30" y1="85" x2="205" y2="85" stroke="#D4DEEC" stroke-width="0.4" stroke-dasharray="3"/>
+                <line x1="30" y1="60" x2="205" y2="60" stroke="#D4DEEC" stroke-width="0.4" stroke-dasharray="3"/>
+                <line x1="30" y1="35" x2="205" y2="35" stroke="#D4DEEC" stroke-width="0.4" stroke-dasharray="3"/>
+                <line x1="30" y1="10" x2="205" y2="10" stroke="#D4DEEC" stroke-width="0.4" stroke-dasharray="3"/>
+                <!-- Y labels -->
+                <text x="24" y="113" font-size="7" fill="#8A94A6" text-anchor="end">0</text>
+                <text x="24" y="88" font-size="7" fill="#8A94A6" text-anchor="end">25</text>
+                <text x="24" y="63" font-size="7" fill="#8A94A6" text-anchor="end">50</text>
+                <text x="24" y="38" font-size="7" fill="#8A94A6" text-anchor="end">75</text>
+                <text x="24" y="13" font-size="7" fill="#8A94A6" text-anchor="end">100</text>
+                <!-- X labels: 5,10,15,20,25 -->
+                <text x="30" y="122" font-size="7" fill="#8A94A6" text-anchor="middle">5°C</text>
+                <text x="75" y="122" font-size="7" fill="#8A94A6" text-anchor="middle">10°C</text>
+                <text x="120" y="122" font-size="7" fill="#8A94A6" text-anchor="middle">15°C</text>
+                <text x="165" y="122" font-size="7" fill="#8A94A6" text-anchor="middle">20°C</text>
+                <text x="210" y="122" font-size="7" fill="#8A94A6" text-anchor="middle">25°C</text>
+                <!-- Zona de peligro (5-10°C) -->
+                <rect x="30" y="10" width="45" height="100" fill="rgba(230,57,70,0.05)" rx="2"/>
+                <text x="52" y="20" font-size="6" fill="#E63946" text-anchor="middle" font-weight="600">PELIGRO</text>
+                <!-- Zona letal (>20°C) -->
+                <rect x="165" y="10" width="45" height="100" fill="rgba(112,224,0,0.05)" rx="2"/>
+                <text x="187" y="20" font-size="6" fill="#4A9E00" text-anchor="middle" font-weight="600">LETAL</text>
+                <!-- Línea: (30,90) (75,15) (120,50) (165,105) (210,110) -->
+                <!-- Área bajo la curva -->
+                <path d="M30 90 C50 50,55 15,75 15 C95 15,100 50,120 50 C140 50,145 105,165 105 C185 105,195 110,210 110 L210 110 L30 110 Z"
+                  fill="rgba(2,62,138,0.06)" opacity="0.8"/>
+                <!-- Línea principal -->
+                <path class="line-path" d="M30 90 C50 50,55 15,75 15 C95 15,100 50,120 50 C140 50,145 105,165 105 C185 105,195 110,210 110"
+                  fill="none" stroke="#023E8A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Puntos -->
+                <circle class="line-dot" cx="30" cy="90" r="4" fill="#fff" stroke="#023E8A" stroke-width="2"/>
+                <circle class="line-dot" cx="75" cy="15" r="5" fill="#E63946" stroke="#fff" stroke-width="2"/>
+                <circle class="line-dot" cx="120" cy="50" r="4" fill="#fff" stroke="#023E8A" stroke-width="2"/>
+                <circle class="line-dot" cx="165" cy="105" r="4" fill="#fff" stroke="#023E8A" stroke-width="2"/>
+                <circle class="line-dot" cx="210" cy="110" r="4" fill="#4A9E00" stroke="#fff" stroke-width="2"/>
+                <!-- Etiqueta pico -->
+                <text x="75" y="8" font-size="7" fill="#E63946" text-anchor="middle" font-weight="700">Pico: 95%</text>
+              </svg>
+            </div>
+            <ul class="dlist" style="margin-top:0.4rem;">
+              <li class="al">Peces inquietos, ascienden a la superficie</li>
+              <li class="al">Película grisazulada en dorso de la cabeza</li>
+              <li>Pérdida de peso y letargo progresivo</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==============================
+           TARJETA 5 — DESINFECCIÓN DE JAULAS
+           DIAGRAMA DE DISPERSIÓN
+           ============================== -->
+      <article class="card" tabindex="0" role="button" aria-expanded="false">
+        <div class="card-glow"></div>
+        <div class="card-shine"></div>
+        <div class="card-body">
+          <div class="card-head">
+            <div class="card-ico ico-cyan">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="14" y="16" width="36" height="36" rx="3" stroke="#023E8A" stroke-width="2" fill="rgba(72,202,228,0.06)"/>
+                <line x1="26" y1="16" x2="26" y2="52" stroke="#48CAE4" stroke-width="1" opacity="0.5"/>
+                <line x1="38" y1="16" x2="38" y2="52" stroke="#48CAE4" stroke-width="1" opacity="0.5"/>
+                <line x1="14" y1="28" x2="50" y2="28" stroke="#48CAE4" stroke-width="1" opacity="0.5"/>
+                <line x1="14" y1="40" x2="50" y2="40" stroke="#48CAE4" stroke-width="1" opacity="0.5"/>
+                <path d="M10 16h44" stroke="#023E8A" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="32" cy="12" r="2" fill="#48CAE4"/>
+              </svg>
+            </div>
+            <div class="card-tg">
+              <div class="card-cat">Infraestructura</div>
+              <h3 class="card-ttl">Desinfección de Jaulas</h3>
+            </div>
+          </div>
+          <p class="card-sum">Relación entre frecuencia de limpieza y nivel de algas en jaulas y artesas.</p>
+          <div class="hidden">
+            <div class="divider"></div>
+            <div class="stats">
+              <div class="stb"><div class="stb-v cy">15</div><div class="stb-l">Días mín.</div></div>
+              <div class="stb"><div class="stb-v cy">30</div><div class="stb-l">Días máx.</div></div>
+            </div>
+            <div class="chart-label">Diagrama de Dispersión — Frecuencia de Limpieza vs Algas</div>
+            <div class="chart-wrap">
+              <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+                <!-- Grid -->
+                <line x1="35" y1="120" x2="210" y2="120" stroke="#D4DEEC" stroke-width="0.7"/>
+                <line x1="35" y1="95" x2="210" y2="95" stroke="#D4DEEC" stroke-width="0.4" stroke-dasharray="3"/>
+                <line x1="35" y1="70" x2="210" y2="70" stroke="#D4DEEC" stroke-width="0.4" stroke-dasharray="3"/>
+                <line x1="35" y1="45" x2="210" y2="45" stroke="#D4DEEC" stroke-width="0.4" stroke-dasharray="3"/>
+                <line x1="35" y1="20" x2="210" y2="20" stroke="#D4DEEC" stroke-width="0.4" stroke-dasharray="3"/>
+                <!-- Y labels -->
+                <text x="28" y="123" font-size="7" fill="#8A94A6" text-anchor="end">0%</text>
+                <text x="28" y="98" font-size="7" fill="#8A94A6" text-anchor="end">10%</text>
+                <text x="28" y="73" font-size="7" fill="#8A94A6" text-anchor="end">20%</text>
+                <text x="28" y="48" font-size="7" fill="#8A94A6" text-anchor="end">30%</text>
+                <text x="28" y="23" font-size="7" fill="#8A94A6" text-anchor="end">40%</text>
+                <!-- X labels -->
+                <text x="35" y="133" font-size="7" fill="#8A94A6" text-anchor="middle">15d</text>
+                <text x="76" y="133" font-size="7" fill="#8A94A6" text-anchor="middle">18d</text>
+                <text x="117" y="133" font-size="7" fill="#8A94A6" text-anchor="middle">21d</text>
+                <text x="158" y="133" font-size="7" fill="#8A94A6" text-anchor="middle">24d</text>
+                <text x="199" y="133" font-size="7" fill="#8A94A6" text-anchor="middle">30d</text>
+                <!-- Tendencia lineal: de (35,108) a (210,18) -->
+                <line x1="35" y1="108" x2="210" y2="18" stroke="#023E8A" stroke-width="1" stroke-dasharray="4" opacity="0.4"/>
+                <!-- Puntos de dispersión -->
+                <circle class="dot-sc" cx="35" cy="108" r="4.5" fill="rgba(72,202,228,0.7)" stroke="#fff" stroke-width="1.5" style="transition-delay:0s"/>
+                <circle class="dot-sc" cx="35" cy="100" r="4.5" fill="rgba(72,202,228,0.7)" stroke="#fff" stroke-width="1.5" style="transition-delay:0.05s"/>
+                <circle class="dot-sc" cx="63" cy="90" r="4.5" fill="rgba(72,202,228,0.7)" stroke="#fff" stroke-width="1.5" style="transition-delay:0.1s"/>
+                <circle class="dot-sc" cx="84" cy="83" r="4.5" fill="rgba(72,202,228,0.7)" stroke="#fff" stroke-width="1.5" style="transition-delay:0.15s"/>
+                <circle class="dot-sc" cx="84" cy="75" r="4.5" fill="rgba(72,202,228,0.7)" stroke="#fff" stroke-width="1.5" style="transition-delay:0.2s"/>
+                <circle class="dot-sc" cx="100" cy="65" r="4.5" fill="rgba(2,62,138,0.5)" stroke="#fff" stroke-width="1.5" style="transition-delay:0.25s"/>
+                <circle class="dot-sc" cx="130" cy="52" r="4.5" fill="rgba(2,62,138,0.5)" stroke="#fff" stroke-width="1.5" style="transition-delay:0.3s"/>
+                <circle class="dot-sc" cx="130" cy="47" r="4.5" fill="rgba(2,62,138,0.5)" stroke="#fff" stroke-width="1.5" style="transition-delay:0.35s"/>
+                <circle class="dot-sc" cx="164" cy="35" r="4.5" fill="rgba(230,57,70,0.5)" stroke="#fff" stroke-width="1.5" style="transition-delay:0.4s"/>
+                <circle class="dot-sc" cx="195" cy="23" r="4.5" fill="rgba(230,57,70,0.5)" stroke="#fff" stroke-width="1.5" style="transition-delay:0.45s"/>
+                <circle class="dot-sc" cx="195" cy="18" r="4.5" fill="rgba(230,57,70,0.5)" stroke="#fff" stroke-width="1.5" style="transition-delay:0.5s"/>
+                <!-- Leyenda -->
+                <text x="42" y="14" font-size="6.5" fill="#48CAE4" font-weight="600">Bajo riesgo</text>
+                <text x="110" y="14" font-size="6.5" fill="#023E8A" font-weight="600">Medio riesgo</text>
+                <text x="170" y="14" font-size="6.5" fill="#E63946" font-weight="600">Alto riesgo</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==============================
+           TARJETA 6 — CONTROL DEL ALIMENTO
+           HISTOGRAMA
+           ============================== -->
+      <article class="card" tabindex="0" role="button" aria-expanded="false">
+        <div class="card-glow"></div>
+        <div class="card-shine"></div>
+        <div class="card-body">
+          <div class="card-head">
+            <div class="card-ico ico-blue">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="16" y="10" width="32" height="44" rx="3" stroke="#023E8A" stroke-width="2" fill="rgba(2,62,138,0.04)"/>
+                <rect x="24" y="6" width="16" height="8" rx="2" fill="#023E8A" opacity="0.12" stroke="#023E8A" stroke-width="1.5"/>
+                <line x1="24" y1="24" x2="40" y2="24" stroke="#48CAE4" stroke-width="2" stroke-linecap="round"/>
+                <line x1="24" y1="31" x2="38" y2="31" stroke="#48CAE4" stroke-width="2" stroke-linecap="round"/>
+                <line x1="24" y1="38" x2="36" y2="38" stroke="#48CAE4" stroke-width="2" stroke-linecap="round"/>
+                <line x1="24" y1="45" x2="34" y2="45" stroke="#48CAE4" stroke-width="2" stroke-linecap="round"/>
+                <path d="M21 24l1.5 1.5L25 23" stroke="#70E000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 31l1.5 1.5L25 30" stroke="#70E000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="card-tg">
+              <div class="card-cat">Alimentación</div>
+              <h3 class="card-ttl">Control del Alimento</h3>
+            </div>
+          </div>
+          <p class="card-sum">Distribución mensual de registros de control de lotes de alimento.</p>
+          <div class="hidden">
+            <div class="divider"></div>
+            <div class="chart-label">Histograma — Frecuencia de Registros por Mes</div>
+            <div class="chart-wrap">
+              <svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg">
+                <!-- Grid -->
+                <line x1="25" y1="110" x2="235" y2="110" stroke="#D4DEEC" stroke-width="0.7"/>
+                <line x1="25" y1="85" x2="235" y2="85" stroke="#D4DEEC" stroke-width="0.4" stroke-dasharray="3"/>
+                <line x1="25" y1="60" x2="235" y2="60" stroke="#D4DEEC" stroke-width="0.4" stroke-dasharray="3"/>
+                <line x1="25" y1="35" x2="235" y2="35" stroke="#D4DEEC" stroke-width="0.4" stroke-dasharray="3"/>
+                <line x1="25" y1="10" x2="235" y2="10" stroke="#D4DEEC" stroke-width="0.4" stroke-dasharray="3"/>
+                <!-- Y labels -->
+                <text x="18" y="113" font-size="7" fill="#8A94A6" text-anchor="end">0</text>
+                <text x="18" y="88" font-size="7" fill="#8A94A6" text-anchor="end">3</text>
+                <text x="18" y="63" font-size="7" fill="#8A94A6" text-anchor="end">6</text>
+                <text x="18" y="38" font-size="7" fill="#8A94A6" text-anchor="end">9</text>
+                <text x="18" y="13" font-size="7" fill="#8A94A6" text-anchor="end">12</text>
+                <!-- Histograma: 12 barras sin separación -->
+                <!-- Datos: 2,3,5,8,12,10,7,4,3,6,9,4 — max=12, alto=100 -->
+                <!-- Barra width = 210/12 = 17.5, x inicia en 25 -->
+                <rect class="hist-rect" x="25" y="93" width="17.5" height="17" fill="url(#histGrad)" rx="0" style="transition-delay:0s"/>
+                <rect class="hist-rect" x="42.5" y="85" width="17.5" height="25" fill="url(#histGrad)" rx="0" style="transition-delay:0.04s"/>
+                <rect class="hist-rect" x="60" y="68" width="17.5" height="42" fill="url(#histGrad)" rx="0" style="transition-delay:0.08s"/>
+                <rect class="hist-rect" x="77.5" y="43" width="17.5" height="67" fill="url(#histGrad)" rx="0" style="transition-delay:0.12s"/>
+                <rect class="hist-rect" x="95" y="10" width="17.5" height="100" fill="url(#histGrad)" rx="0" style="transition-delay:0.16s"/>
+                <rect class="hist-rect" x="112.5" y="27" width="17.5" height="83" fill="url(#histGrad)" rx="0" style="transition-delay:0.2s"/>
+                <rect class="hist-rect" x="130" y="52" width="17.5" height="58" fill="url(#histGrad)" rx="0" style="transition-delay:0.24s"/>
+                <rect class="hist-rect" x="147.5" y="77" width="17.5" height="33" fill="url(#histGrad)" rx="0" style="transition-delay:0.28s"/>
+                <rect class="hist-rect" x="165" y="85" width="17.5" height="25" fill="url(#histGrad)" rx="0" style="transition-delay:0.32s"/>
+                <rect class="hist-rect" x="182.5" y="60" width="17.5" height="50" fill="url(#histGrad)" rx="0" style="transition-delay:0.36s"/>
+                <rect class="hist-rect" x="200" y="35" width="17.5" height="75" fill="url(#histGrad)" rx="0" style="transition-delay:0.4s"/>
+                <rect class="hist-rect" x="217.5" y="77" width="17.5" height="33" fill="url(#histGrad)" rx="0" style="transition-delay:0.44s"/>
+                <!-- Gradiente -->
+                <defs>
+                  <linearGradient id="histGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#023E8A" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#48CAE4" stop-opacity="0.5"/>
+                  </linearGradient>
+                </defs>
+                <!-- X labels -->
+                <text x="33.75" y="120" font-size="6.5" fill="#8A94A6" text-anchor="middle">E</text>
+                <text x="51.25" y="120" font-size="6.5" fill="#8A94A6" text-anchor="middle">F</text>
+                <text x="68.75" y="120" font-size="6.5" fill="#8A94A6" text-anchor="middle">M</text>
+                <text x="86.25" y="120" font-size="6.5" fill="#8A94A6" text-anchor="middle">A</text>
+                <text x="103.75" y="120" font-size="6.5" fill="#8A94A6" text-anchor="middle">M</text>
+                <text x="121.25" y="120" font-size="6.5" fill="#8A94A6" text-anchor="middle">J</text>
+                <text x="138.75" y="120" font-size="6.5" fill="#8A94A6" text-anchor="middle">J</text>
+                <text x="156.25" y="120" font-size="6.5" fill="#8A94A6" text-anchor="middle">A</text>
+                <text x="173.75" y="120" font-size="6.5" fill="#8A94A6" text-anchor="middle">S</text>
+                <text x="191.25" y="120" font-size="6.5" fill="#8A94A6" text-anchor="middle">O</text>
+                <text x="208.75" y="120" font-size="6.5" fill="#8A94A6" text-anchor="middle">N</text>
+                <text x="226.25" y="120" font-size="6.5" fill="#8A94A6" text-anchor="middle">D</text>
+                <!-- Pico annotation -->
+                <text x="103.75" y="7" font-size="6" fill="#023E8A" text-anchor="middle" font-weight="600">Pico: May (12)</text>
+              </svg>
+            </div>
+            <ul class="dlist" style="margin-top:0.3rem;">
+              <li>Mayo: mayor frecuencia de controles</li>
+              <li>Diciembre y febrero: menor actividad</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==============================
+           TARJETA 7 — CALIDAD DEL AGUA
+           BOXPLOT
+           ============================== -->
+      <article class="card" tabindex="0" role="button" aria-expanded="false">
+        <div class="card-glow"></div>
+        <div class="card-shine"></div>
+        <div class="card-body">
+          <div class="card-head">
+            <div class="card-ico ico-cyan">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M20 34c0-8 10-18 12-22 2 4 12 14 12 22a12 12 0 0 1-24 0z" fill="rgba(72,202,228,0.15)" stroke="#023E8A" stroke-width="2"/>
+                <rect x="42" y="14" width="10" height="28" rx="2" stroke="#023E8A" stroke-width="1.5" fill="rgba(72,202,228,0.08)" transform="rotate(10 47 28)"/>
+                <line x1="46" y1="26" x2="51" y2="26" stroke="#48CAE4" stroke-width="1" transform="rotate(10 47 28)"/>
+                <path d="M26 32a6 6 0 0 1 12 0" stroke="#48CAE4" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="card-tg">
+              <div class="card-cat">Monitoreo</div>
+              <h3 class="card-ttl">Calidad del Agua</h3>
+            </div>
+          </div>
+          <p class="card-sum">Distribución de parámetros medidos en el centro de producción.</p>
+          <div class="hidden">
+            <div class="divider"></div>
+            <div class="tiers" style="margin-bottom:0.7rem;">
+              <div class="tier tier-a">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>OD, salinidad, pH, temp.</span>
+                <span class="tier-tag">In situ</span>
+              </div>
+              <div class="tier tier-b">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                <span>Alcalinidad, amonio, nitritos</span>
+                <span class="tier-tag">Kits</span>
+              </div>
+              <div class="tier tier-c">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span>CO2, metales, N total, sólidos</span>
+                <span class="tier-tag">Lab.</span>
+              </div>
+            </div>
+            <div class="chart-label">Boxplot — Distribución de Parámetros (normalizado)</div>
+            <div class="chart-wrap">
+              <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+                <!-- Grid -->
+                <line x1="30" y1="125" x2="200" y2="125" stroke="#D4DEEC" stroke-width="0.7"/>
+                <line x1="30" y1="100" x2="200" y2="100" stroke="#D4DEEC" stroke-width="0.4" stroke-dasharray="3"/>
+                <line x1="30" y1="75" x2="200" y2="75" stroke="#D4DEEC" stroke-width="0.4" stroke-dasharray="3"/>
+                <line x1="30" y1="50" x2="200" y2="50" stroke="#D4DEEC" stroke-width="0.4" stroke-dasharray="3"/>
+                <line x1="30" y1="25" x2="200" y2="25" stroke="#D4DEEC" stroke-width="0.4" stroke-dasharray="3"/>
+                <!-- Y labels (0-100%) -->
+                <text x="24" y="128" font-size="7" fill="#8A94A6" text-anchor="end">0</text>
+                <text x="24" y="103" font-size="7" fill="#8A94A6" text-anchor="end">25</text>
+                <text x="24" y="78" font-size="7" fill="#8A94A6" text-anchor="end">50</text>
+                <text x="24" y="53" font-size="7" fill="#8A94A6" text-anchor="end">75</text>
+                <text x="24" y="28" font-size="7" fill="#8A94A6" text-anchor="end">100</text>
+
+                <!-- BOXPLOT OD: min=60, Q1=70, med=80, Q3=88, max=95 -->
+                <!-- Y: val → 125 - val/100*100 -->
+                <!-- min→65, Q1→55, med→45, Q3→37, max→30 -->
+                <g class="bp-el">
+                  <line x1="50" y1="65" x2="50" y2="30" stroke="#023E8A" stroke-width="1.2"/>
+                  <line x1="42" y1="65" x2="58" y2="65" stroke="#023E8A" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="42" y1="30" x2="58" y2="30" stroke="#023E8A" stroke-width="1.5" stroke-linecap="round"/>
+                  <rect x="36" y="37" width="28" height="18" fill="rgba(2,62,138,0.15)" stroke="#023E8A" stroke-width="1.5" rx="3"/>
+                  <line x1="36" y1="45" x2="64" y2="45" stroke="#023E8A" stroke-width="2.5" stroke-linecap="round"/>
+                  <text x="50" y="135" font-size="7" fill="#023E8A" text-anchor="middle" font-weight="600">OD</text>
+                </g>
+
+                <!-- BOXPLOT pH: min=55, Q1=72, med=78, Q3=85, max=92 -->
+                <!-- min→70, Q1→53, med→47, Q3→40, max→33 -->
+                <g class="bp-el">
+                  <line x1="110" y1="70" x2="110" y2="33" stroke="#0077B6" stroke-width="1.2"/>
+                  <line x1="102" y1="70" x2="118" y2="70" stroke="#0077B6" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="102" y1="33" x2="118" y2="33" stroke="#0077B6" stroke-width="1.5" stroke-linecap="round"/>
+                  <rect x="96" y="40" width="28" height="13" fill="rgba(0,119,182,0.12)" stroke="#0077B6" stroke-width="1.5" rx="3"/>
+                  <line x1="96" y1="47" x2="124" y2="47" stroke="#0077B6" stroke-width="2.5" stroke-linecap="round"/>
+                  <text x="110" y="135" font-size="7" fill="#0077B6" text-anchor="middle" font-weight="600">pH</text>
+                </g>
+
+                <!-- BOXPLOT Temp: min=40, Q1=55, med=65, Q3=78, max=90 -->
+                <!-- min→85, Q1→70, med→60, Q3→47, max→35 -->
+                <g class="bp-el">
+                  <line x1="170" y1="85" x2="170" y2="35" stroke="#70E000" stroke-width="1.2"/>
+                  <line x1="162" y1="85" x2="178" y2="85" stroke="#70E000" stroke-width="1.5" stroke-linecap="round"/>
+                  <line x1="162" y1="35" x2="178" y2="35" stroke="#70E000" stroke-width="1.5" stroke-linecap="round"/>
+                  <rect x="156" y="47" width="28" height="23" fill="rgba(112,224,0,0.12)" stroke="#70E000" stroke-width="1.5" rx="3"/>
+                  <line x1="156" y1="60" x2="184" y2="60" stroke="#70E000" stroke-width="2.5" stroke-linecap="round"/>
+                  <text x="170" y="135" font-size="7" fill="#4A9E00" text-anchor="middle" font-weight="600">Temp.</text>
+                </g>
+
+                <!-- Leyenda boxplot -->
+                <text x="200" y="12" font-size="5.5" fill="#8A94A6" text-anchor="end" font-style="italic">Bigotes: min–max · Caja: Q1–Q3 · Línea: mediana</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==============================
+           TARJETA 8 — CALIDAD DE INGREDIENTES
+           (Requisitos numerados)
+           ============================== -->
+      <article class="card" tabindex="0" role="button" aria-expanded="false">
+        <div class="card-glow"></div>
+        <div class="card-shine"></div>
+        <div class="card-body">
+          <div class="card-head">
+            <div class="card-ico ico-green">
+              <svg viewBox="0 0 64 64" fill="none">
+                <path d="M32 6L14 14v16c0 12 8 22 18 26 10-4 18-14 18-26V14L32 6z" fill="rgba(112,224,0,0.08)" stroke="#4A9E00" stroke-width="2"/>
+                <polyline points="24 32 30 38 42 26" stroke="#70E000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="card-tg">
+              <div class="card-cat">Normativa</div>
+              <h3 class="card-ttl">Calidad de Ingredientes</h3>
+            </div>
+          </div>
+          <p class="card-sum">Requisitos obligatorios para plantas productoras de alimento truchícola.</p>
+          <div class="hidden">
+            <div class="divider"></div>
+            <div class="badge-ok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Buenas Prácticas de Cultivo
+            </div>
+            <ol class="reqlist">
+              <li>Sin plaguicidas, contaminantes, toxinas ni sustancias adulteradas. Cumplimiento de estándares internacionales de patógenos y micotoxinas.</li>
+              <li>Solo componentes permitidos: aditivos, pigmentos, antioxidantes y medicamentos veterinarios aprobados para acuacultura.</li>
+              <li>Etiquetado correcto con lista de ingredientes y composición nutricional
